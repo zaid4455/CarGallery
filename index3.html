@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Comparison</title>
+    <style>
+         .sec{
+            margin-left: 400px;
+         }
+        h1 {
+            text-align: center;
+            padding: 30px;
+            font-size: 3em;
+            text-transform: uppercase;
+            color: #000000;
+            letter-spacing: 2px;
+        }
+
+        label, select, button {
+            font-size: 1.2em;
+            margin: 10px;
+            padding: 10px;
+            color: #333;
+        }
+
+        select, button {
+            background-color: #fff;
+            border: none;
+            border-radius: 10px;
+            outline: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            border:1px solid #000000;
+        }
+
+        select:hover, button:hover {
+            background-color: #ffdf5d;
+        }
+
+        table {
+            width: 90%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        table th, table td {
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #1b1919;
+        }
+
+        table th {
+            background-color: #ffcc00;
+            color: #1d2b64;
+        }
+
+        table td {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        table td img {
+            width: 200px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        table td img:hover {
+            transform: scale(1.1);
+        }
+
+        button {
+            background: #ffcc00;
+            color: #fff;
+            border-radius: 25px;
+            padding: 12px 20px;
+            font-size: 1.2em;
+        }
+
+        button:hover {
+            background-color:#ffcc00;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .table-container {
+            animation: fadeIn 1s ease-out;
+        }
+
+        h2{
+            margin-left: 670px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Car Comparison</h1>
+    <div class="sec">
+    <label for="car1">Select Car 1:</label>
+    <select id="car1">
+        <option value="car1">BMW</option>
+        <option value="car2">mercedes</option>
+        <option value="car3">bugatti</option>
+        <option value="car4">ferrari</option>
+
+    </select>
+    
+    <label for="car2">Select Car 2:</label>
+    <select id="car2">
+        <option value="car1">BMW</option>
+        <option value="car2">mercedes</option>
+        <option value="car3">bugatti</option>
+        <option value="car4">ferrari</option>
+
+    </select>
+
+    <button onclick="compareCars()">Compare</button>
+</div>
+    <h2>Comparison Results</h2>
+    <table id="comparisonTable">
+        <thead>
+            <tr>
+                <th>Attribute</th>
+                <th>Car 1</th>
+                <th>Car 2</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Image</td>
+                <td id="imageCar1"></td>
+                <td id="imageCar2"></td>
+            </tr>
+            <tr>
+                <td>Price</td>
+                <td id="priceCar1">-</td>
+                <td id="priceCar2">-</td>
+            </tr>
+            <tr>
+                <td>Performance</td>
+                <td id="performanceCar1">-</td>
+                <td id="performanceCar2">-</td>
+            </tr>
+            <tr>
+                <td>Fuel Consumption</td>
+                <td id="fuelCar1">-</td>
+                <td id="fuelCar2">-</td>
+            </tr>
+            <tr>
+                <td>Safety Rating</td>
+                <td id="safetyCar1">-</td>
+                <td id="safetyCar2">-</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        // Sample car data with images
+        const carsData = {
+            car1: {
+                price: "$30,000",
+                performance: "250 HP",
+                fuelConsumption: "25 MPG",
+                safety: "5 Stars",
+                image: "bmw1.png"  // Example image link
+            },
+            car2: {
+                price: "$35,000",
+                performance: "300 HP",
+                fuelConsumption: "22 MPG",
+                safety: "4 Stars",
+                image: "mercedes-41.png"  // Example image link
+            },
+            car3: {
+                price: "$40,000",
+                performance: "350 HP",
+                fuelConsumption: "20 MPG",
+                safety: "5 Stars",
+                image: "bugatti-11.png"  // Example image link
+            },
+            car4: {
+                price: "$40,000",
+                performance: "350 HP",
+                fuelConsumption: "20 MPG",
+                safety: "5 Stars",
+                image: "ferrari2.png"  // Example image link
+            }
+        };
+
+        // Function to compare selected cars
+        function compareCars() {
+            const car1 = document.getElementById("car1").value;
+            const car2 = document.getElementById("car2").value;
+
+            // Update table with car data
+            document.getElementById("priceCar1").innerText = carsData[car1].price;
+            document.getElementById("performanceCar1").innerText = carsData[car1].performance;
+            document.getElementById("fuelCar1").innerText = carsData[car1].fuelConsumption;
+            document.getElementById("safetyCar1").innerText = carsData[car1].safety;
+            document.getElementById("imageCar1").innerHTML = `<img src="${carsData[car1].image}" alt="Car Image">`;
+
+            document.getElementById("priceCar2").innerText = carsData[car2].price;
+            document.getElementById("performanceCar2").innerText = carsData[car2].performance;
+            document.getElementById("fuelCar2").innerText = carsData[car2].fuelConsumption;
+            document.getElementById("safetyCar2").innerText = carsData[car2].safety;
+            document.getElementById("imageCar2").innerHTML = `<img src="${carsData[car2].image}" alt="Car Image">`;
+        }
+    </script>
+</body>
+</html>
